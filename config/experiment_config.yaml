@@ -1,0 +1,557 @@
+project_name: QDEBench_RQ1_V6
+protocol_version: v6_hybrid9_dual_classifier_autoselect_rep5x10
+run_id: RQ1_V6_HYBRID9_REP5x10
+run_mode: FINAL_COLAB_FULL_RERUN
+auto_download_public_data: true
+legacy_v5_root: /content/drive/MyDrive/QDEBench_RQ1_V5OPT
+project_root_colab: /content/drive/MyDrive/QDEBench_RQ1_V6
+random_seed: 20260908
+cohort_seed: 20260908
+primary_dimension: 4
+outer_folds: 10
+outer_repeats: 5
+inner_folds: 3
+primary_metric: macro_f1
+secondary_tiebreak_metric: accuracy
+primary_simulation: statevector
+statistical_block: dataset
+primary_measurement: z_zz_unique_ring
+observation_budget_sensitivity:
+  enabled: true
+  schemes:
+  - z_only
+  - z_zz_unique_ring
+  - z_zz_unique_all
+  datasets:
+  - WDBC
+  - COGITO
+  - MNIST
+  - FashionMNIST
+  encodings:
+  - Amplitude
+  - RotX
+  - DenseAngle
+  - 3D_CNOT
+  - ZZFeatureMap
+  - Basis_ZZFeatureMap
+  - RotX_IQP
+  - 3D_Trotterized
+  outer_repeats: 2
+datasets:
+- Iris
+- Wine
+- WDBC
+- Banknote
+- Diabetes
+- Occupancy
+- COGITO
+- MNIST
+- FashionMNIST
+primary_cohorts:
+  Iris:
+    mode: full
+    expected_n: 150
+  Wine:
+    mode: full
+    expected_n: 178
+  WDBC:
+    mode: full
+    expected_n: 569
+  Banknote:
+    mode: full
+    expected_n: 1372
+  Diabetes:
+    mode: full
+    expected_n: 768
+  Occupancy:
+    mode: stratified_n
+    n: 5000
+    expected_available_n: 20560
+  COGITO:
+    mode: full
+    expected_n: 2865
+  MNIST:
+    mode: equal_per_class
+    per_class: 500
+    expected_n: 5000
+  FashionMNIST:
+    mode: equal_per_class
+    per_class: 500
+    expected_n: 5000
+encodings:
+- Basis
+- Amplitude
+- RotX
+- 3D
+- DenseAngle
+- 3D_CNOT
+- DataReuploading
+- ZZFeatureMap
+- IQP
+- Trotterized
+primary_encodings:
+- Basis
+- Amplitude
+- RotX
+- 3D
+- DenseAngle
+- 3D_CNOT
+- DataReuploading
+- ZZFeatureMap
+- IQP
+- Trotterized
+hybrid_encodings:
+- Basis_ZZFeatureMap
+- Basis_IQP
+- Basis_Trotterized
+- RotX_ZZFeatureMap
+- RotX_IQP
+- RotX_Trotterized
+- 3D_ZZFeatureMap
+- 3D_IQP
+- 3D_Trotterized
+quantum_classifiers:
+- PROJECTED_RBF
+- FIDELITY_QSVM
+encoding_selection_classifier: PROJECTED_RBF
+classical_baselines:
+- CLASSICAL_RBF
+- CLASSICAL_LINEAR_SVM
+- LOGISTIC_REGRESSION
+- RANDOM_FOREST
+fixed_encoding_configs:
+  Basis: {}
+  Amplitude:
+    normalization: l2
+    state_preparation: qiskit_state_preparation
+  RotX:
+    angle_scale: 1.0
+    reps: 1
+  3D:
+    angle_scale: 1.0
+    reps: 1
+  DenseAngle:
+    angle_scale: 1.0
+    reps: 1
+  3D_CNOT:
+    angle_scale: 1.0
+    reps: 1
+    topology: ring
+  DataReuploading:
+    layers: 1
+    angle_scale: 1.0
+    topology: ring
+  ZZFeatureMap:
+    reps: 2
+    entanglement: linear
+  IQP:
+    reps: 1
+  Trotterized:
+    trotter_steps: 20
+  Basis_ZZFeatureMap:
+    zz_reps: 1
+    entanglement: linear
+  Basis_IQP:
+    iqp_reps: 1
+  Basis_Trotterized:
+    trotter_steps: 20
+  RotX_ZZFeatureMap:
+    angle_scale: 1.0
+    base_reps: 1
+    zz_reps: 1
+    entanglement: linear
+  RotX_IQP:
+    angle_scale: 1.0
+    base_reps: 1
+    iqp_reps: 1
+  RotX_Trotterized:
+    angle_scale: 1.0
+    base_reps: 1
+    trotter_steps: 20
+  3D_ZZFeatureMap:
+    angle_scale: 1.0
+    base_reps: 1
+    zz_reps: 1
+    entanglement: linear
+  3D_IQP:
+    angle_scale: 1.0
+    base_reps: 1
+    iqp_reps: 1
+  3D_Trotterized:
+    angle_scale: 1.0
+    base_reps: 1
+    trotter_steps: 20
+encoding_search_space:
+  Basis:
+  - {}
+  Amplitude:
+  - normalization: l2
+    state_preparation: qiskit_state_preparation
+  RotX:
+    angle_scale:
+    - 0.5
+    - 1.0
+    - 2.0
+    reps:
+    - 1
+    - 2
+    - 3
+  3D:
+    angle_scale:
+    - 0.5
+    - 1.0
+    - 2.0
+    reps:
+    - 1
+    - 2
+  DenseAngle:
+    angle_scale:
+    - 0.5
+    - 1.0
+    - 2.0
+    reps:
+    - 1
+    - 2
+  3D_CNOT:
+    angle_scale:
+    - 0.5
+    - 1.0
+    - 2.0
+    reps:
+    - 1
+    - 2
+    topology:
+    - linear
+    - ring
+  DataReuploading:
+    layers:
+    - 1
+    - 2
+    - 3
+    angle_scale:
+    - 0.5
+    - 1.0
+    - 2.0
+    topology:
+    - linear
+    - ring
+  ZZFeatureMap:
+    reps:
+    - 1
+    - 2
+    - 3
+    entanglement:
+    - linear
+    - full
+  IQP:
+    reps:
+    - 1
+    - 2
+  Trotterized:
+    trotter_steps:
+    - 5
+    - 10
+    - 20
+  Basis_ZZFeatureMap:
+    zz_reps:
+    - 1
+    - 2
+    - 3
+    entanglement:
+    - linear
+    - full
+  Basis_IQP:
+    iqp_reps:
+    - 1
+    - 2
+  Basis_Trotterized:
+    trotter_steps:
+    - 5
+    - 10
+    - 20
+  RotX_ZZFeatureMap:
+    angle_scale:
+    - 0.5
+    - 1.0
+    base_reps:
+    - 1
+    - 2
+    zz_reps:
+    - 1
+    - 2
+    entanglement:
+    - linear
+    - full
+  RotX_IQP:
+    angle_scale:
+    - 0.5
+    - 1.0
+    base_reps:
+    - 1
+    - 2
+    iqp_reps:
+    - 1
+    - 2
+  RotX_Trotterized:
+    angle_scale:
+    - 0.5
+    - 1.0
+    base_reps:
+    - 1
+    - 2
+    trotter_steps:
+    - 5
+    - 10
+    - 20
+  3D_ZZFeatureMap:
+    angle_scale:
+    - 0.5
+    - 1.0
+    base_reps:
+    - 1
+    - 2
+    zz_reps:
+    - 1
+    - 2
+    entanglement:
+    - linear
+    - full
+  3D_IQP:
+    angle_scale:
+    - 0.5
+    - 1.0
+    base_reps:
+    - 1
+    - 2
+    iqp_reps:
+    - 1
+    - 2
+  3D_Trotterized:
+    angle_scale:
+    - 0.5
+    - 1.0
+    base_reps:
+    - 1
+    - 2
+    trotter_steps:
+    - 5
+    - 10
+    - 20
+optimization_search_cap:
+  Iris: full
+  Wine: full
+  WDBC: full
+  Banknote: 800
+  Diabetes: 600
+  Occupancy: 800
+  COGITO: 800
+  MNIST: 800
+  FashionMNIST: 800
+svm:
+  C_grid:
+  - 0.125
+  - 0.5
+  - 1.0
+  - 4.0
+  - 16.0
+  - 32.0
+  gamma_grid:
+  - 0.0625
+  - 0.25
+  - 0.5
+  - 1.0
+  - 4.0
+  class_weight: balanced
+  cache_size_mb: 4096
+fidelity_qsvm:
+  C_grid:
+  - 0.125
+  - 0.5
+  - 1.0
+  - 4.0
+  - 16.0
+  - 32.0
+  class_weight: balanced
+  cache_size_mb: 4096
+classical_baseline_grids:
+  CLASSICAL_RBF:
+    C:
+    - 0.125
+    - 0.5
+    - 1.0
+    - 4.0
+    - 16.0
+    - 32.0
+    gamma:
+    - 0.0625
+    - 0.25
+    - 0.5
+    - 1.0
+    - 4.0
+  CLASSICAL_LINEAR_SVM:
+    C:
+    - 0.125
+    - 0.5
+    - 1.0
+    - 4.0
+    - 16.0
+  LOGISTIC_REGRESSION:
+    C:
+    - 0.125
+    - 0.5
+    - 1.0
+    - 4.0
+    - 16.0
+  RANDOM_FOREST:
+    n_estimators:
+    - 200
+    max_depth:
+    - null
+    - 12
+    min_samples_leaf:
+    - 1
+    - 2
+sample_budgets:
+- 100
+- 150
+- 200
+sample_size_outer_repeats: 5
+scalability_outer_repeats: 3
+scalability_dimensions:
+- 4
+- 8
+- 16
+scalability_datasets:
+- WDBC
+- Diabetes
+- MNIST
+- FashionMNIST
+robustness_datasets:
+- WDBC
+- COGITO
+- MNIST
+robustness_encodings:
+- Amplitude
+- RotX
+- 3D_CNOT
+- ZZFeatureMap
+- RotX_ZZFeatureMap
+shots:
+- 128
+- 512
+- 2048
+noise_levels:
+- noiseless
+- low
+- moderate
+quantum_metrics:
+  state_samples: 32
+  pair_samples: 512
+  expressibility_pairs: 500
+  qfi_samples: 16
+  qfi_epsilon: 0.001
+automatic_encoding_selection:
+  enabled: true
+  method: distance_weighted_knn_performance
+  k_neighbors: 3
+  candidate_scopes:
+  - primary10
+  - extended19
+  modes:
+  - fixed
+  - optimized
+  classifiers:
+  - PROJECTED_RBF
+  - FIDELITY_QSVM
+  meta_features:
+  - log_n
+  - log_p
+  - n_classes
+  - minority_fraction
+  - imbalance_ratio
+  - sparsity
+  - mean_abs_skew
+  - mean_abs_kurtosis
+  - mean_abs_corr
+  - pca90_fraction
+damore:
+  source_repository: https://github.com/fdamore/QK
+  source_commit: 430b5ba24fd266102b89f55b654ed922a5cbe004
+  trotter_initialization_seed: 20260821
+damore_anchor:
+  reference_projected_csv: reference/damore/QC_X_OBS_M2_ENT_FALSE.csv
+  reference_scaled_csv: reference/damore/env.sel3.sk_sc.csv
+  source_script: reference/damore/run_SVM_GS.py
+  nfolds: 10
+  seed: 123
+  scoring: f1
+  n_jobs: 1
+  C_grid:
+  - 0.006
+  - 0.015
+  - 0.03
+  - 0.0625
+  - 0.125
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+  - 8.0
+  - 16.0
+  - 32.0
+  - 64.0
+  - 128.0
+  - 256
+  - 512
+  - 1024
+  gamma_grid:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 3.0
+  - 4.0
+  - 5.0
+  - 20.0
+  expected_candidates: 144
+  expected_best_C: 32.0
+  expected_best_gamma: 1.0
+  expected_f1_mean: 0.8779120397295946
+  expected_n_samples: 2865
+  expected_n_features: 18
+  exact_tolerance_f1: 1.0e-12
+resource_profile:
+  transpile_optimization_level: 0
+  seed_transpiler: 20260908
+  basis_gates:
+  - rz
+  - sx
+  - x
+  - cx
+  linear_connectivity_profile: true
+  amplitude_profile_samples: 8
+  generic_profile_samples: 1
+  state_preparation_cost_definition: transpiled_gate_count_of_bound_encoding_circuit
+  state_preparation_time_definition: build_plus_statevector_wall_time_seconds
+cache:
+  enabled: true
+  strict_config_hash: true
+resource_guard:
+  max_primary_qubits: 8
+  trotter_full_predictive_max_qubits: 8
+  scalability_resource_only_above_qubits: 8
+success_criteria:
+  audit_dynamic_row_counts: true
+  required_flags:
+  - fixed_quantum_coverage_ok
+  - optimized_quantum_coverage_ok
+  - classical_coverage_ok
+  - primary10_coverage_ok
+  - unique_quantum_keys_ok
+  - unique_zz_observables_ok
+  - damore_anchor_ok
+  - resource_coverage_ok
+  - no_outer_test_leakage
+  - config_hash_ok
+  - auto_selector_lodo_ok
